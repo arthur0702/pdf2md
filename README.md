@@ -11,7 +11,7 @@
   - **版面結構解析 (`PPStructureV3`)**：保留標題層級、表格辨識（Markdown / HTML）、圖片自動擷取至 `<檔名>_assets/` 並重寫相對路徑，亦可選配數學公式辨識。
   - **快速純文字辨識 (`PaddleOCR`)**：模型較輕量、速度快，適合純文字掃描文件。
 - **多語言與運算裝置切換**
-  - 支援中英文混合 (`ch`)、繁體中文 (`chinese_cht`)、英文 (`en`)、日文 (`japan`)。
+  - 支援中英文混合 / 簡體中文 (`ch`)、繁體中文 (`chinese_cht`)、英文 (`en`)、日文 (`japan`)。
   - GUI 支援切換 **CPU**、**GPU (CUDA)** 與 **自動偵測 (Auto)**，並在啟動時自動檢查 CUDA / GPU 可用性。
 - **Windows 相容性最佳化**
   - 針對 Windows CPU 環境預設停用 MKL-DNN (`enable_mkldnn=False`) 以避免 PaddlePaddle 3.x PIR 相容性錯誤。

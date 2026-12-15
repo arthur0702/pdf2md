@@ -26,6 +26,7 @@ MODE_OPTIONS = {
 
 LANG_OPTIONS = {
     "中英文混合 (ch)": "ch",
+    "簡體中文 (ch)": "ch",
     "繁體中文 (chinese_cht)": "chinese_cht",
     "英文 (en)": "en",
     "日文 (japan)": "japan",
