@@ -1,0 +1,12 @@
+.venv/
+.paddlex_cache/
+.uv_cache/
+.tmp/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+md_output/
+*_assets/
+.DS_Store
+Thumbs.db
