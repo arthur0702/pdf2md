@@ -41,7 +41,36 @@ uv venv --python 3.12
 uv pip install -r requirements.txt
 ```
 
-> 若要在具備 NVIDIA 顯示卡的電腦上使用 **GPU (CUDA)** 模式，請依您的 CUDA 版本安裝對應的 `paddlepaddle-gpu`。
+> 若要在具備 NVIDIA 顯示卡的電腦上使用 **GPU (CUDA)** 模式，請依下方「GPU (CUDA) 加速安裝步驟」安裝 `paddlepaddle-gpu`。
+
+### GPU (CUDA) 加速安裝步驟
+
+1. **前置需求**
+   - 具備 **NVIDIA 顯示卡**（建議 VRAM ≥ 4 GB）。
+   - 已安裝對應版本的 **NVIDIA 驅動程式**（CUDA 11.8 需驅動 ≥ `452.39`；CUDA 12.6 需驅動 ≥ `550.54.14`）。
+   - 可在終端機執行 `nvidia-smi` 確認驅動與支援的 CUDA 版本。
+
+2. **移除 CPU 版並安裝 GPU 版 `paddlepaddle-gpu`**
+   > 注意：`paddlepaddle` 與 `paddlepaddle-gpu` 不可同時存在，請先移除 CPU 版再安裝 GPU 版。
+
+   ```bash
+   # 先移除 CPU 版本（若原本有安裝）
+   uv pip uninstall paddlepaddle
+
+   # 依您的 CUDA 版本二選一安裝（以下以 PaddlePaddle 3.x 官方套件庫為例）：
+   # 選項 A：CUDA 11.8
+   uv pip install paddlepaddle-gpu -i https://www.paddlepaddle.org.cn/packages/stable/cu118/
+
+   # 選項 B：CUDA 12.6
+   uv pip install paddlepaddle-gpu -i https://www.paddlepaddle.org.cn/packages/stable/cu126/
+   ```
+   *(若使用一般 `pip`，將上述 `uv pip` 改為 `python -m pip` 即可。)*
+
+3. **驗證 GPU 是否可用**
+   ```bash
+   python -c "import paddle; print(paddle.__version__, paddle.device.is_compiled_with_cuda(), paddle.device.cuda.device_count())"
+   ```
+   若輸出顯示 `True` 且 GPU 數量 `>= 1`，代表安裝成功。接著在 GUI 的「運算裝置」選擇 **GPU (CUDA)** 或 **自動偵測 (Auto)**（CLI 加上 `--device gpu:0` 或 `--device auto`）即可啟用 GPU 加速。
 
 ## 使用方式
 
